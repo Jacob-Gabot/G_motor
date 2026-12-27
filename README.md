@@ -1,10 +1,20 @@
-# G_motor
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Jacob-Gabot/G_motor/main/docs/media/G_motor.mp4">
+    <img src="docs/media/G_motor.gif" width="100%" alt="G_motor by Jacob_Ga. An animated tour of six Unitree and DJI motors rendered in Isaac Sim.">
+  </a>
+</p>
 
-**Six real-scale OpenUSD motors for Isaac Sim, with a reproducible Sim2Real braking benchmark.**
+<p align="center">
+  <strong>Six real-scale OpenUSD motors for Isaac Sim, with S288 and Snail 2305 bench data.</strong>
+</p>
 
-[Watch the 24-second tour](https://raw.githubusercontent.com/Jacob-Gabot/G_motor/main/docs/media/G_motor.mp4) · [Open the scene](scenes/G_motor_showcase.usda) · [Motor parameters](parameters/motors.json) · [Replay the experiment](s288/README.md) · [Build from CAD](USD_ASSETS.md) · [Contribute](CONTRIBUTING.md)
-
-[![Six motors in a fan on a woven rug, rendered with Isaac Sim RTX](docs/media/cover.jpg)](scenes/README.md)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Jacob-Gabot/G_motor/main/docs/media/G_motor.mp4"><strong>Download the 1080p tour · 24 s</strong></a> &nbsp;·&nbsp;
+  <a href="scenes/G_motor_showcase.usda">Open the scene</a> &nbsp;·&nbsp;
+  <a href="parameters/motors.json">Motor parameters</a> &nbsp;·&nbsp;
+  <a href="USD_ASSETS.md">Build from CAD</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
 G_motor brings CAD geometry, motor specifications and real bench measurements into one repository. Use the motors as visual components in a robot, record the six-motor camera tour, or compare an S288 encoder trace against a fitted actuator model.
 

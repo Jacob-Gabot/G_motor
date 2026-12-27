@@ -29,3 +29,9 @@ python tools/record.py --output renders/G_motor.mp4
 The default is silent 1920 × 1080 H.264 at 24 fps with eight RTX subframes. Use `--width 3840 --samples 16` for a larger, slower render. To adjust the arc or rotation counts, edit `MOTORS` in [showcase.py](../tools/showcase.py), then run `python tools/showcase.py` and `python tools/check_scenes.py`. The latter checks dependencies, framing, transforms and source texture resolution.
 
 For a data-driven comparison open [S288_holdout.usda](S288_holdout.usda) and select `/World/Comparison`. See the [test protocol](../s288/README.md).
+
+## Publish the README animation
+
+The [looping preview](../docs/media/G_motor.gif) shows the group and six close-ups in 7.5 seconds. The [full video](../docs/media/G_motor.mp4) preserves the camera moves. Both feature the [Jacob_Ga](https://github.com/Jacob-Gabot) profile image and white titles. A [still image](../docs/media/cover.jpg) is also available.
+
+Run `bash tools/brand.sh` after recording the default 1920 × 1080, 24 fps tour. The script uses FFmpeg with FreeType and libx264, Gifsicle with lossy compression, and TeX Gyre Heros Bold. Set `FONT_BOLD` to a compatible font file to override the Linux default. It writes the GIF and MP4 under `docs/media/` and keeps the unbranded capture in `renders/`.
