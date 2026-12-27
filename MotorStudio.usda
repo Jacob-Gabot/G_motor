@@ -1,0 +1,153 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            string boundCamera = "/World/Pair"
+        }
+    }
+    defaultPrim = "World"
+    endTimeCode = 240
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Scope "Looks"
+    {
+        def Material "Backdrop"
+        {
+            token outputs:surface.connect = </World/Looks/Backdrop/PBR.outputs:surface>
+
+            def Shader "PBR"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.385, 0.425, 0.49)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.62
+                token outputs:surface
+            }
+        }
+    }
+
+    def Xform "GO_M8010_6" (
+        prepend references = @./8010/usd/GO_M8010_6.usd@
+    )
+    {
+        float3 xformOp:rotateXYZ = (90, 0, -24)
+        double3 xformOp:translate = (-0.023, 0, 0.04825)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+    }
+
+    def Xform "S288" (
+        prepend references = @./s288/usd/S288.usd@
+    )
+    {
+        float3 xformOp:rotateXYZ = (90, 0, -28)
+        double3 xformOp:translate = (0.065, -0.025, 0.0245)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ"]
+    }
+
+    def Cube "Ground" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/Backdrop>
+        double size = 1
+        float3 xformOp:scale = (8, 8, 0.01)
+        double3 xformOp:translate = (0, 0, -0.005)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def DomeLight "Sky"
+    {
+        color3f inputs:color = (0.88, 0.93, 1)
+        float inputs:intensity = 340
+    }
+
+    def RectLight "Bounce"
+    {
+        color3f inputs:color = (1, 0.99, 0.965)
+        float inputs:height = 0.134
+        float inputs:intensity = 3250
+        float inputs:width = 0.185
+        matrix4d xformOp:transform = ( (0.6372643597953048, -0.7706452723106011, -8.673617379884037e-19, 0), (0.011419787045896397, 0.009443285441798944, 0.9998902003839679, 0), (-0.7705606557556044, -0.6371943884132882, 0.014818474149146228, 0), (-0.26000000000000006, -0.21500000000000005, 0.045, 1.0000000000000002) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def RectLight "Key"
+    {
+        color3f inputs:color = (1, 0.96, 0.9)
+        float inputs:height = 0.16
+        float inputs:intensity = 5600
+        float inputs:width = 0.235
+        matrix4d xformOp:transform = ( (0.7568230077691596, -0.6536198703460923, 0, 0), (0.40556429730554777, 0.4696007653011606, 0.784214716757867, 0), (-0.5125783214907746, -0.5935117406735285, 0.6204895470677798, 0), (-0.19, -0.22, 0.27, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def RectLight "Rim"
+    {
+        color3f inputs:color = (0.82, 0.89, 1)
+        float inputs:height = 0.085
+        float inputs:intensity = 6800
+        float inputs:width = 0.29
+        matrix4d xformOp:transform = ( (-0.8221921916437789, 0.5692099788303082, 5.551115123125783e-17, 0), (-0.4375276470104797, -0.6319843790151376, 0.6396603026469003, 0), (0.36410102732823063, 0.5259237061407778, 0.7686577243595981, -0), (0.09, 0.13, 0.23000000000000004, 1.0000000000000002) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def RectLight "Strip"
+    {
+        color3f inputs:color = (0.91, 0.95, 1)
+        float inputs:height = 0.235
+        float inputs:intensity = 3850
+        float inputs:width = 0.063
+        matrix4d xformOp:transform = ( (0.5038710255240862, 0.8637789008984336, 2.775557561562892e-17, 0), (-0.279453527044545, 0.16301455744265128, 0.9462198371859156, -0), (0.8173247309727448, -0.4767727597341012, 0.3235243726767115, 0), (0.24000000000000002, -0.14, 0.13500000000000004, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Camera "Pair"
+    {
+        float2 clippingRange = (0.001, 100)
+        float focalLength = 71
+        float focusDistance = 0.41272387
+        float horizontalAperture = 36
+        float verticalAperture = 22.5
+        matrix4d xformOp:transform = ( (0.999882881885981, 0.015304329824785422, 0, 0), (-0.0047834851569548255, 0.31252103025438194, 0.9498987966717787, -0), (0.014537564484431682, -0.9497875463162032, 0.31255763641528117, 0), (0.008, -0.392, 0.17199999999999996, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Camera "Servo"
+    {
+        float2 clippingRange = (0.001, 100)
+        float focalLength = 66
+        float focusDistance = 0.1512812
+        float horizontalAperture = 36
+        float verticalAperture = 22.5
+        matrix4d xformOp:transform = ( (0.9991209218851812, 0.04192115756161593, 1.7347234759768075e-18, 0), (-0.013578268725020723, 0.3236154046129944, 0.9460912749389455, -0), (0.03966124140438562, -0.9452595868045256, 0.32390013813581636, 0), (0.071, -0.168, 0.066, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Camera "Joint"
+    {
+        float2 clippingRange = (0.001, 100)
+        float focalLength = 61
+        float focusDistance = 0.32100624
+        float horizontalAperture = 36
+        float verticalAperture = 22.5
+        matrix4d xformOp:transform = ( (0.9987848966319924, 0.049282149504868054, -1.7347234759768075e-18, 0), (-0.01565944449785361, 0.31736474182316654, 0.9481742468795141, -0), (0.04672806499138188, -0.9470221171586728, 0.3177508419413968, 0), (-0.007999999999999998, -0.304, 0.14999999999999997, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+
+    def Camera "Back"
+    {
+        float2 clippingRange = (0.001, 100)
+        float focalLength = 67
+        float focusDistance = 0.3990163
+        float horizontalAperture = 36
+        float verticalAperture = 22.5
+        matrix4d xformOp:transform = ( (-0.9526098655334024, -0.3041947469770529, 0, 0), (0.10444355616327809, -0.327073241669213, 0.9392095815950565, -0), (-0.28570262103173183, 0.8947003132309498, 0.34334437790655487, 0), (-0.11200000000000002, 0.357, 0.18, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+    }
+}
+

@@ -1,0 +1,22 @@
+#usda 1.0
+(
+    defaultPrim = "RootNode"
+    doc = "PhysX runtime overrides"
+)
+
+over "RootNode"
+{
+    over "Geometry"
+    {
+        over "body_01_obj_00"
+        {
+            over "body_01_mesh_00" (
+                prepend apiSchemas = ["PhysxCollisionAPI", "PhysxSDFMeshCollisionAPI", "PhysicsMeshCollisionAPI"]
+            )
+            {
+                token physics:approximation = "sdf"
+            }
+        }
+    }
+}
+

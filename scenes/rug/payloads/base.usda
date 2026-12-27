@@ -1,0 +1,120 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+            dictionary Variants = {
+                dictionary Physics = {
+                    dictionary MuJoCo = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "MuJoCo"
+                    }
+                    dictionary Newton = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "Newton"
+                    }
+                    dictionary PhysX = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "PhysX"
+                    }
+                }
+            }
+            string asset_location = "props/textileDecor_rug_a01/simready_usd/sm_textileDecor_rug_a01_01.usda"
+            string asset_type = "prop"
+            dictionary validation = {
+                string profile = "Robotics-Prop"
+                string profile_version = "4.0.0"
+            }
+        }
+    }
+    defaultPrim = "RootNode"
+    metersPerUnit = 1
+    subLayers = [
+        @./Physics/physics.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "RootNode" (
+    prepend apiSchemas = ["ColorSpaceAPI", "SemanticsLabelsAPI:wikidata_class", "SemanticsLabelsAPI:wikidata_qcode"]
+    customData = {
+        dictionary Blender = {
+            bool generated = 1
+        }
+    }
+    kind = "component"
+)
+{
+    uniform token colorSpace:name = "lin_rec709_scene"
+    custom string omni:simready:documentation = "textile floor covering"
+    token[] semantics:labels:wikidata_class = ["rug"]
+    token[] semantics:labels:wikidata_qcode = ["Q104602244"]
+    custom uniform vector3f simready:assetFrame:forwardDirection = (1, 0, 0)
+
+    def Scope "Materials"
+    {
+    }
+
+    def Scope "Geometry"
+    {
+        def Xform "body_01_obj_00" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            instanceable = true
+            prepend references = @./instances.usda@</Instances/body_01_mesh_00>
+        )
+        {
+            custom bool _renamed = 1
+            custom string _renamed_as = "body_01_obj_00"
+            custom rel material:binding:physics = </RootNode/PhysicsMaterials/physics_mat_m_opaque__fabric__miscRug_a01>
+            custom int MaxHandle = 3
+            custom double4 pxr:physics:principalAxes = (1, -2.1855694143368964e-8, 0, 0)
+            custom float3 pxr:usd:physics_centerofmass = (-0.0024283465, 0.00087697804, 0.0018736892)
+            custom double3 pxr:usd:physics_inertia = (0.10165855212034582, 0.05415316681924229, 0.15579957161359206)
+            custom double pxr:usd:physics_mass = 1.0418832025577585
+            custom int selection_order = 0
+            quatd xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, 0.00292062643)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+
+    def Scope "ReferencePrims"
+    {
+        def Xform "Empty_joint_00" (
+            prepend apiSchemas = ["CollectionAPI:Empty_joint_00"]
+        )
+        {
+            custom bool _renamed = 1
+            custom string _renamed_as = "Empty_joint_00"
+            rel collection:Empty_joint_00:includes = </RootNode/Geometry/body_01_obj_00>
+            custom int selection_order = 1
+            float3 xformOp:rotateXYZ = (0, 0, 0)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, 0.0029206264298409224)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Grasp"
+    {
+    }
+
+    def Scope "PhysicsMaterials"
+    {
+        def Material "physics_mat_m_opaque__fabric__miscRug_a01"
+        {
+        }
+    }
+
+    def Scope "Joints"
+    {
+    }
+
+    def Scope "VisualMaterials"
+    {
+    }
+}
+

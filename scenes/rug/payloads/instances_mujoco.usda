@@ -1,0 +1,69 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary SimReady_Metadata = {
+            dictionary Variants = {
+                dictionary Physics = {
+                    dictionary MuJoCo = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "MuJoCo"
+                    }
+                    dictionary Newton = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "Newton"
+                    }
+                    dictionary PhysX = {
+                        string activateOption = "Enabled"
+                        string prim = "/RootNode"
+                        string variantSetName = "PhysX"
+                    }
+                }
+            }
+            string asset_location = "props/textileDecor_rug_a01/simready_usd/sm_textileDecor_rug_a01_01.usda"
+            string asset_type = "prop"
+            dictionary validation = {
+                string profile = "Robotics-Prop"
+                string profile_version = "4.0.0"
+            }
+        }
+    }
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "body_01_mesh_00" (
+        prepend references = @./geometries.usd@</Geometries/body_01_mesh_00>
+    )
+    {
+        over "body_01_mesh_00" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMassAPI", "MjcCollisionAPI", "PhysicsMeshCollisionAPI", "MjcMeshCollisionAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/body_01_mesh_00/VisualMaterials/m_opaque__fabric__miscRug_a01>
+            int mjc:group = 0
+            token mjc:inertia = "convex"
+            int mjc:maxhullvert = -1
+            token physics:approximation = "convexHull"
+            point3f physics:centerOfMass = (-0.0024283465, 0.00087697804, 0.0018736892)
+            float3 physics:diagonalInertia = (0.10165855, 0.054153167, 0.15579957)
+            float physics:mass = 1.0418832
+            quatf physics:principalAxes = (1, -2.1855694e-8, 0, 0)
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "m_opaque__fabric__miscRug_a01" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/m_opaque__fabric__miscRug_a01>
+            )
+            {
+            }
+        }
+    }
+}
+

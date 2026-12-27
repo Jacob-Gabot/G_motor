@@ -1,0 +1,67 @@
+[
+  {
+    "motor_id": 0,
+    "median_dt_ms": 9.999818499636604,
+    "measured_stop_ms": 110.17011300100421,
+    "predicted_stop_ms": 50.14004599979671,
+    "peak_error_pct": 0.7833594767191107,
+    "full_position_rmse_deg": 14.232075215546358,
+    "full_velocity_rmse_rad_s": 0.3279517997208349,
+    "position_delta_deg": -3.7239451684264453,
+    "absolute_encoder_delta_deg": -2.744384765624999,
+    "integrated_velocity_delta_deg": 7.0200402742566625,
+    "predicted_delta_deg": 5.301655406697813
+  },
+  {
+    "motor_id": 1,
+    "median_dt_ms": 9.999929499826976,
+    "measured_stop_ms": 110.24052500033577,
+    "predicted_stop_ms": 50.2098830002069,
+    "peak_error_pct": 0.9529808004597214,
+    "full_position_rmse_deg": 15.740706034770557,
+    "full_velocity_rmse_rad_s": 0.3199965053865068,
+    "position_delta_deg": -3.779681882535891,
+    "absolute_encoder_delta_deg": -3.9177246093749583,
+    "integrated_velocity_delta_deg": 6.9831214602027245,
+    "predicted_delta_deg": 5.336679452592929
+  },
+  {
+    "motor_id": 2,
+    "median_dt_ms": 9.998821999943175,
+    "measured_stop_ms": 110.1950680003938,
+    "predicted_stop_ms": 50.31887900076981,
+    "peak_error_pct": 0.7572264799596774,
+    "full_position_rmse_deg": 14.734750975655594,
+    "full_velocity_rmse_rad_s": 0.32462790308150397,
+    "position_delta_deg": -3.7771882275092232,
+    "absolute_encoder_delta_deg": -2.7048339843750435,
+    "integrated_velocity_delta_deg": 6.953744254320786,
+    "predicted_delta_deg": 5.214990029767517
+  },
+  {
+    "motor_id": 3,
+    "median_dt_ms": 9.998837998864474,
+    "measured_stop_ms": 110.32934899958491,
+    "predicted_stop_ms": 50.219717999425484,
+    "peak_error_pct": 1.020247741834863,
+    "full_position_rmse_deg": 16.089276721491792,
+    "full_velocity_rmse_rad_s": 0.3170525644318664,
+    "position_delta_deg": -3.6833627902507997,
+    "absolute_encoder_delta_deg": -2.8630371093749796,
+    "integrated_velocity_delta_deg": 7.0654194189997055,
+    "predicted_delta_deg": 5.26452361976978
+  },
+  {
+    "motor_id": 4,
+    "median_dt_ms": 9.999612499996147,
+    "measured_stop_ms": 110.26728599972557,
+    "predicted_stop_ms": 50.278077000257326,
+    "peak_error_pct": 0.7201273036849062,
+    "full_position_rmse_deg": 14.924215910166216,
+    "full_velocity_rmse_rad_s": 0.3272005819398962,
+    "position_delta_deg": -3.6633068696088693,
+    "absolute_encoder_delta_deg": -2.133544921875071,
+    "integrated_velocity_delta_deg": 7.078520914535082,
+    "predicted_delta_deg": 5.421813119542737
+  }
+]

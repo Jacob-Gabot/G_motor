@@ -1,0 +1,93 @@
+{
+  "pwm_csv": "pwm.csv",
+  "test_conditions": {
+    "voltage_v": 11.8,
+    "pwm_hz": 200,
+    "channel": 2,
+    "wheel": "reactionwheel_thick.step PLA (OD=100mm, t=4mm, V=9.7719cm^3, ~12.00g excl. purge line, k_spin=41.675mm, I_w=2.084e-5 kg*m^2)",
+    "wheel_inertia_kg_m2": 2.084e-05,
+    "est_bell_inertia_kg_m2": 2.5e-06,
+    "est_total_rotating_inertia_kg_m2": 2.334e-05
+  },
+  "sync_alignment": {
+    "sync_pulse_audio_s": 5.49,
+    "sync_pulse_board_s": 1.507,
+    "fitted_offset_s": 3.983
+  },
+  "steady_state_fit": {
+    "linear_slope_rad_s_per_us": 1.33487,
+    "linear_zero_intercept_us": 1068.29,
+    "linear_rmse_rad_s": 2.33,
+    "quad_coeffs_in_u_minus_1000": [
+      -9.986946e-05,
+      1.414765,
+      -104.6464
+    ],
+    "quad_rmse_rad_s": 0.75,
+    "measured_1150_us_rad_s": 105.94,
+    "measured_1650_us_rad_s": 772.11
+  },
+  "global_first_order_asymmetric_fit": {
+    "tau_acc_ms": 154.2,
+    "tau_brake_ms": 356.9,
+    "brake_to_acc_tau_ratio": 2.314,
+    "rmse_rad_s": 32.11,
+    "r2": 0.9714
+  },
+  "per_stage_fits": {
+    "step_mid_1200_1500": {
+      "tau_acc_ms": 147.4,
+      "tau_brake_ms": 370.7,
+      "ratio_brake_to_acc": 2.52,
+      "local_rmse_rad_s": 34.58,
+      "global_model_rmse_rad_s": 34.82,
+      "peak_accel_rad_s2": 1937.0,
+      "peak_brake_rad_s2": -1712.0,
+      "est_peak_drive_torque_mNm": 45.22,
+      "est_peak_brake_torque_mNm": -39.97,
+      "min_omega_rad_s": 103.4,
+      "max_omega_rad_s": 772.3
+    },
+    "step_high_1350_1650": {
+      "tau_acc_ms": 190.2,
+      "tau_brake_ms": 465.2,
+      "ratio_brake_to_acc": 2.45,
+      "local_rmse_rad_s": 28.38,
+      "global_model_rmse_rad_s": 37.34,
+      "peak_accel_rad_s2": 2063.0,
+      "peak_brake_rad_s2": -657.0,
+      "est_peak_drive_torque_mNm": 48.14,
+      "est_peak_brake_torque_mNm": -15.33,
+      "min_omega_rad_s": 315.1,
+      "max_omega_rad_s": 772.3
+    },
+    "step_low_1160_1450": {
+      "tau_acc_ms": 144.6,
+      "tau_brake_ms": 238.3,
+      "ratio_brake_to_acc": 1.65,
+      "local_rmse_rad_s": 22.53,
+      "global_model_rmse_rad_s": 36.1,
+      "peak_accel_rad_s2": 1471.0,
+      "peak_brake_rad_s2": -1597.0,
+      "est_peak_drive_torque_mNm": 34.34,
+      "est_peak_brake_torque_mNm": -37.26,
+      "min_omega_rad_s": 103.4,
+      "max_omega_rad_s": 510.6
+    },
+    "fast_prbs": {
+      "tau_acc_ms": 150.7,
+      "tau_brake_ms": 333.2,
+      "ratio_brake_to_acc": 2.21,
+      "local_rmse_rad_s": 11.89,
+      "global_model_rmse_rad_s": 12.39,
+      "peak_accel_rad_s2": 1925.0,
+      "peak_brake_rad_s2": -788.0,
+      "est_peak_drive_torque_mNm": 44.94,
+      "est_peak_brake_torque_mNm": -18.39,
+      "min_omega_rad_s": 115.1,
+      "max_omega_rad_s": 505.4
+    }
+  },
+  "coast_1550_to_1000_stop_time_s": 0.494,
+  "speed_csv": "extracted_speed_200Hz.csv"
+}

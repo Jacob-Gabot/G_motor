@@ -1,0 +1,9 @@
+* text=auto
+*.usda text eol=lf
+*.usd binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.csv -text whitespace=cr-at-eol
+scenes/rug/** -text -whitespace
+*.usda whitespace=-blank-at-eof

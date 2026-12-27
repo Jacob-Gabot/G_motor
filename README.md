@@ -1,0 +1,82 @@
+# G_motor
+
+**Six real-scale OpenUSD motors for Isaac Sim, with a reproducible Sim2Real braking benchmark.**
+
+[Watch the 24-second tour](https://raw.githubusercontent.com/Jacob-Gabot/G_motor/main/docs/media/G_motor.mp4) · [Open the scene](scenes/G_motor_showcase.usda) · [Motor parameters](parameters/motors.json) · [Replay the experiment](s288/README.md) · [Build from CAD](USD_ASSETS.md) · [Contribute](CONTRIBUTING.md)
+
+[![Six motors in a fan on a woven rug, rendered with Isaac Sim RTX](docs/media/cover.jpg)](scenes/README.md)
+
+G_motor brings CAD geometry, motor specifications and real bench measurements into one repository. Use the motors as visual components in a robot, record the six-motor camera tour, or compare an S288 encoder trace against a fitted actuator model.
+
+## Current status
+
+| Motor | USD asset | Real-world data | Bench configuration |
+| --- | :---: | --- | --- |
+| Unitree S288 | Ready | [Real data available](s288/README.md) | Five unloaded servos, encoder feedback and braking trials |
+| DJI Snail 2305 | Ready | [Real data available](dji/Snail_2305/data/README.md) | C615 ESC, 11.8 V, PLA reaction wheel and acoustic speed estimates |
+| Unitree GO-M8010-6 | Ready | In progress | — |
+| DJI M2006 P36 | Ready | In progress | — |
+| DJI M3508 P19 | Ready | In progress | — |
+| DJI GM6020 | Ready | In progress | — |
+
+All six models have separate fixed and rotating parts. The USD assets do not include PhysX drives, collision proxies or identified rigid-body inertias.
+
+## Start in Isaac Sim
+
+```bash
+git clone https://github.com/Jacob-Gabot/G_motor.git
+cd G_motor
+```
+
+1. Open [G_motor_showcase.usda](scenes/G_motor_showcase.usda) with **File → Open** in Isaac Sim.
+2. Choose **/World/Tour** in the viewport and press **Play**. Enable looping to repeat the 24-second sequence.
+3. Switch to **/World/Overview** to keep all six motors in frame. The housings stay fixed while the outputs turn.
+
+The repository includes the meshes, PBR textures and full-resolution rug. Opening the scenes requires no CAD tools or external asset server. See the [camera schedule and recording commands](scenes/README.md).
+
+## Motor library
+
+Click a picture for the full RTX render or a model name for its standalone USD. All assets use metres, Z up and a local +Z output axis.
+
+| [Unitree S288](s288/usd/S288.usd) | [Unitree GO-M8010-6](8010/usd/GO_M8010_6.usd) | [DJI GM6020](dji/GM6020/usd/GM6020.usd) |
+| :---: | :---: | :---: |
+| [![S288 servo](previews/Servo.png)](previews/Servo.png) | [![GO-M8010-6 joint](previews/Joint.png)](previews/Joint.png) | [![GM6020 gimbal motor](dji/GM6020/previews/GM6020.png)](dji/GM6020/previews/GM6020.png) |
+| Dual flanges · 26 mm | Output flange · 42.3 mm | Hollow rotor · 45 mm |
+| **[DJI M2006 P36](dji/M2006_P36/usd/M2006_P36.usd)** | **[DJI M3508 P19](dji/M3508_P19/usd/M3508_P19.usd)** | **[DJI Snail 2305](dji/Snail_2305/usd/Snail_2305.usd)** |
+| [![M2006 gearmotor](dji/M2006_P36/previews/M2006_P36.png)](dji/M2006_P36/previews/M2006_P36.png) | [![M3508 gearmotor](dji/M3508_P19/previews/M3508_P19.png)](dji/M3508_P19/previews/M3508_P19.png) | [![Snail 2305 outrunner](dji/Snail_2305/previews/Snail_2305.png)](dji/Snail_2305/previews/Snail_2305.png) |
+| D shaft · 64.8 mm | D shaft · 98.4 mm | Rotor bell · 28.2 mm |
+
+Dimensions above are axial CAD extents, including projecting shafts. For assembly origins, [Unitree geometry](USD_ASSETS.md) and [DJI wiring](dji/README.md) are documented separately. The [parameter catalog](parameters/motors.json) records units and sources. A null calibration marks a motor awaiting measurements.
+
+## What the bench test revealed
+
+The S288 baseline had a **0.78% median absolute peak-speed error**, yet predicted a stop **60 ms too early**. An accurate peak alone would have hidden the braking error.
+
+[![S288 speed and displacement during braking, with measurements in teal and model predictions in orange](s288/braking_audit.png)](s288/braking_audit.json)
+
+| Held-out 12 rad/s trial | Median across five unloaded motors |
+| --- | ---: |
+| Measured / simulated stop time | 110.2 / 50.2 ms |
+| Velocity RMSE | 0.325 rad/s |
+| Position RMSE | 14.92° |
+| Measured / simulated displacement after the first brake reply | −3.72° / +5.30° |
+
+Open [S288_holdout.usda](scenes/S288_holdout.usda) and select **/World/Comparison** to watch one unit at quarter speed. The left flange follows the encoder. The right follows the fitted model. [Reproduce the metrics](s288/README.md) using the included CSV files and Python, without connecting hardware.
+
+### Snail 2305 under load
+
+The measured sweep shows a slower response to braking than to acceleration. The fitted time constants are **357 ms** and **154 ms**, respectively, with the C615 and PLA wheel. Speed was estimated from motor sound. The [recording notes and replay script](dji/Snail_2305/data/README.md) explain the fit and its limits.
+
+[![Snail speed inferred from sound and replayed by the fitted model](dji/Snail_2305/data/response.png)](dji/Snail_2305/data/README.md)
+
+## Next experiments
+
+- Reconcile the encoder displacement and integrated velocity during S288 braking. Repeat under known loads and in both directions.
+- Record synchronized commands and feedback for the remaining four motors. Publish separate fit and evaluation traces.
+- Add low-complexity collision shapes and calibrated drives. Test tracking, stopping time and drift on unseen trajectories.
+
+[Contributions](CONTRIBUTING.md) are welcome, especially recordings with operating conditions, units and a held-out test.
+
+## License and attribution
+
+Original code and documentation are available under the [MIT License](LICENSE). The [asset notices](THIRD_PARTY.md) cover CAD sources, trademarks, the NVIDIA SimReady rug and its CC BY 4.0 attribution. G_motor is an independent project.

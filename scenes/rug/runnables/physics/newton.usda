@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "RootNode"
+    doc = "Newton runtime overrides"
+)
+
+over "RootNode"
+{
+    over "Geometry"
+    {
+        over "body_01_obj_00"
+        {
+            over "body_01_mesh_00" (
+                prepend apiSchemas = ["NewtonSDFCollisionAPI"]
+            )
+            {
+                float newton:contactGap = 0
+            }
+        }
+    }
+
+    over "PhysicsMaterials"
+    {
+        over "physics_mat_m_opaque__fabric__miscRug_a01" (
+            prepend apiSchemas = ["NewtonMaterialAPI"]
+        )
+        {
+            float newton:rollingFriction = 0.0001
+            float newton:torsionalFriction = 0.005
+        }
+    }
+}
+
