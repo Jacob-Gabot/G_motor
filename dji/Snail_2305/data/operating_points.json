@@ -1,0 +1,15 @@
+{
+  "catalog_no_load_rpm": 21000,
+  "catalog_voltage_V": 24,
+  "bench_voltage_V": 11.8,
+  "bench_rpm_at_1650_us": 7373.1,
+  "ideal_kv_reference_rpm": 10325.0,
+  "fraction_of_kv_reference": 0.7141016949152543,
+  "tau_acc_ms": 154.2,
+  "tau_brake_ms": 356.9,
+  "brake_to_acc_ratio": 2.314526588845655,
+  "replay_valid_samples": 1954,
+  "in_sample_rmse_rad_s": 32.12595972342731,
+  "in_sample_r2": 0.971364141021138,
+  "notes": "Loaded acoustic speed estimate. The KV reference is a scale only. Scoring uses the fitting interval."
+}

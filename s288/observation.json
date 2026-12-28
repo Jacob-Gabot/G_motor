@@ -1,0 +1,49 @@
+{
+  "s288_speed": [
+    {
+      "command": 4,
+      "median_peak": 3.957920002903108,
+      "min_peak": 3.949408346982887,
+      "max_peak": 3.96643165882333,
+      "peak_tracking_pct": -1.051999927422298,
+      "median_last30": 3.9125245046619255
+    },
+    {
+      "command": 8,
+      "median_peak": 7.9073283498859945,
+      "min_peak": 7.89030503804555,
+      "max_peak": 7.924351661726439,
+      "peak_tracking_pct": -1.1583956264250683,
+      "median_last30": 7.864202626556873
+    },
+    {
+      "command": 12,
+      "median_peak": 11.856736696868882,
+      "min_peak": 11.848225040948659,
+      "max_peak": 11.873760008709324,
+      "peak_tracking_pct": -1.193860859425977,
+      "median_last30": 11.810490033035677
+    },
+    {
+      "command": 16.5,
+      "median_peak": 15.57633033400578,
+      "min_peak": 15.278422376798021,
+      "max_peak": 15.652935237287776,
+      "peak_tracking_pct": -5.597997975722546,
+      "median_last30": 15.562144240805415
+    }
+  ],
+  "s288_observation_diagnostic": {
+    "alpha": 0.5217007523528268,
+    "train_commands": [
+      4,
+      8,
+      16.5
+    ],
+    "test_command": 12.0,
+    "window_samples": 16,
+    "raw_rmse_rad_s": 2.8122525616115768,
+    "filtered_rmse_rad_s": 0.14697098474769318,
+    "integral_filtered_deg_median": 7.080917719612461
+  }
+}

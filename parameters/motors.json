@@ -2,11 +2,17 @@
   "S288": {
     "usd": "s288/usd/S288.usd",
     "source": "https://shop.unitree.com/products/brushless-digital-servo",
+    "specifications": "https://www.unitree.com/cn/mobile/DigitalServo/",
+    "no_load_test_voltage_V": 12,
+    "max_no_load_speed_rad_s": 16.5,
+    "max_stall_torque_Nm": 0.6,
+    "no_load_current_A_at_12V": 0.27,
+    "observation_check": "s288/observation.json",
     "cad_axial_extent_mm": 26.0,
     "flange_diameter_mm": 14.0,
     "bolt_circle_diameter_mm": 10.5,
     "calibration": "s288/data/real2sim/results.json",
-    "conditions": "Five unloaded units, velocity mode, kd=0.5. Effective model per motor ID."
+    "conditions": "Five unloaded units tested individually, 11.0–11.5 V telemetry, velocity mode, kd=0.5. Effective model per motor ID."
   },
   "GO_M8010_6": {
     "usd": "8010/usd/GO_M8010_6.usd",
@@ -53,6 +59,10 @@
   "Snail_2305": {
     "usd": "dji/Snail_2305/usd/Snail_2305.usd",
     "source": "RoboMaster Snail 2305 Brushless DC Motor User Guide, specification table, 24 V variant",
+    "specifications": "https://www.robomaster.com/zh-CN/products/components/detail/2140",
+    "mechanical_time_constant_ms": 150,
+    "no_load_current_A": 0.4,
+    "bench_comparison": "dji/Snail_2305/data/operating_points.json",
     "cad_axial_extent_mm": 28.2,
     "rated_voltage_V": 24,
     "mass_without_wires_kg": 0.0278,

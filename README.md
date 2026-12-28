@@ -58,7 +58,16 @@ Click a picture for the full RTX render or a model name for its standalone USD. 
 
 Dimensions above are axial CAD extents, including projecting shafts. For assembly origins, [Unitree geometry](USD_ASSETS.md) and [DJI wiring](dji/README.md) are documented separately. The [parameter catalog](parameters/motors.json) records units and sources. A null calibration marks a motor awaiting measurements.
 
-## What the bench test revealed
+## Catalog ratings and bench measurements
+
+| Motor | Manufacturer reference | Bench result | How to read it |
+| --- | --- | --- | --- |
+| [S288](s288/README.md#speed-tracking) | [16.5 rad/s at 12 V, unloaded](https://www.unitree.com/cn/mobile/DigitalServo/) | **15.576 rad/s** median peak across five unloaded units | The peak was 5.60% below the command. Telemetry showed 11.0–11.5 V during the trials. |
+| [Snail 2305](dji/Snail_2305/data/README.md#speed-and-load) | [21,000 rpm at 24 V, unloaded](https://www.robomaster.com/zh-CN/products/components/detail/2140) | **7,373 rpm** at 11.8 V and 1,650 µs with a C615 and PLA wheel | This acoustic estimate describes the highest pulse width tested under load. |
+
+The voltage and load conditions differ from the catalog tests. Neither row establishes a motor performance shortfall at rated conditions.
+
+### S288 braking and velocity feedback
 
 The S288 baseline had a **0.78% median absolute peak-speed error**, yet predicted a stop **60 ms too early**. An accurate peak alone would have hidden the braking error.
 
@@ -71,11 +80,13 @@ The S288 baseline had a **0.78% median absolute peak-speed error**, yet predicte
 | Position RMSE | 14.92° |
 | Measured / simulated displacement after the first brake reply | −3.72° / +5.30° |
 
+A separate [velocity feedback check](s288/README.md#velocity-feedback) reconstructed reported speed from measured position. Filtering reduced the speed mismatch from 2.812 to **0.147 rad/s** over the first 16 brake replies. This diagnostic uses encoder data and leaves the simulation errors above unchanged.
+
 Open [S288_holdout.usda](scenes/S288_holdout.usda) and select **/World/Comparison** to watch one unit at quarter speed. The left flange follows the encoder. The right follows the fitted model. [Reproduce the metrics](s288/README.md) using the included CSV files and Python, without connecting hardware.
 
 ### Snail 2305 under load
 
-The measured sweep shows a slower response to braking than to acceleration. The fitted time constants are **357 ms** and **154 ms**, respectively, with the C615 and PLA wheel. Speed was estimated from motor sound. The [recording notes and replay script](dji/Snail_2305/data/README.md) explain the fit and its limits.
+With the C615 and PLA wheel, the fitted braking time constant was **2.31×** the acceleration time constant (356.9 vs. 154.2 ms). Across three separately fitted step ranges, braking varied from 238.3 to 465.2 ms. See the [speed curve, step fits and replay instructions](dji/Snail_2305/data/README.md#speed-and-load).
 
 [![Snail speed inferred from sound and replayed by the fitted model](dji/Snail_2305/data/response.png)](dji/Snail_2305/data/README.md)
 

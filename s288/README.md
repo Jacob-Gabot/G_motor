@@ -4,6 +4,40 @@
 
 Five unloaded servos shared one bus. Their IDs run from 0 to 4. The speed loop used `kd = 0.5` with approximately 100 Hz feedback. Send and receive timestamps use monotonic seconds. Position is in radians and velocity in rad/s.
 
+## Speed tracking
+
+[Unitree lists](https://www.unitree.com/cn/mobile/DigitalServo/) a maximum no-load speed of 16.5 rad/s and a no-load current of 0.27 A at 12 V. The listed 0.6 N·m is a stall rating. The bench did not measure shaft torque or supply current independently.
+
+We tested each servo individually. The command rose at 16 rad/s², held briefly and then dropped to zero. The last column compares the median of the five peak readings with that row's command.
+
+| Command (rad/s) | Peak range (rad/s) | Median peak (rad/s) | Peak vs. command |
+| ---: | ---: | ---: | ---: |
+| 4 | 3.949–3.966 | 3.958 | −1.05% |
+| 8 | 7.890–7.924 | 7.907 | −1.16% |
+| 12 | 11.848–11.874 | 11.857 | −1.19% |
+| 16.5 | 15.278–15.653 | 15.576 | −5.60% |
+
+The largest gap appeared at the highest command. The log contains only two voltage readings, 11.0 and 11.5 V, with a 0.5 V telemetry step. A repeat with a calibrated terminal voltage measurement at 12 V is needed to separate voltage effects from speed limiting. The short peaks do not establish sustained maximum speed.
+
+[All 20 trials](speed_trials.csv) · [Summary and filter parameters](observation.json)
+
+## Velocity feedback
+
+Why does the position trace move backward overall while integrating speed gives a positive displacement? A simple observation filter reproduces much of the discrepancy.
+
+![Position differences, filtered speed and the corresponding brake displacements for five S288 servos](observation.png)
+
+Calculate the backward difference of the reported position at each reply time. Start each trial at zero speed and run the filter over the full trace.
+
+```text
+d[k] = (q[k] − q[k−1]) / (t[k] − t[k−1])
+y[k] = a y[k−1] + (1 − a) d[k]
+```
+
+A single coefficient **a = 0.5217** minimized squared speed residuals across the 4, 8 and 16.5 rad/s runs. Each window starts at the first reply to the zero command and includes 16 samples. On the 12 rad/s runs, the pooled RMSE against reported speed fell from **2.812 to 0.147 rad/s** across 80 samples. Integrating the reconstructed speed gives a median displacement of +7.08°, close to +7.02° from reported speed. The position channel gives −3.72° over the same interval.
+
+The filter uses measured positions. Its score describes agreement between telemetry channels. The exercise neither identifies the firmware algorithm nor improves the command-driven model by itself. The 12 rad/s data were inspected during exploration and excluded from coefficient fitting. A fresh run with a synchronized external encoder can test the explanation.
+
 ## Reproduce the audit
 
 Run from the repository root in a Python environment containing NumPy, SciPy and Matplotlib. No hardware interface is used.
@@ -11,9 +45,10 @@ Run from the repository root in a Python environment containing NumPy, SciPy and
 ```bash
 python -m pip install numpy scipy matplotlib
 python s288/braking_audit.py
+python s288/observation_audit.py
 ```
 
-This reads the frozen fit, then writes [braking_audit.json](braking_audit.json) and [braking_audit.png](braking_audit.png). To refit from scratch, run `python s288/data/real2sim/fit.py` first. It replaces the frozen results and generates holdout and frequency response plots. Back up the original fit for comparisons.
+The observation script regenerates the trial CSV, observation JSON and figure directly from the braking log. The braking script reads the frozen fit, then writes [braking_audit.json](braking_audit.json) and [braking_audit.png](braking_audit.png). To refit from scratch, run `python s288/data/real2sim/fit.py` first. It replaces the frozen results and generates holdout and frequency response plots. Back up the original fit for comparisons.
 
 ## Watch a trial
 
